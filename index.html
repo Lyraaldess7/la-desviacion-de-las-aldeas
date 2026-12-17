@@ -154,6 +154,12 @@ nav.tabs button.on{font-weight:600;color:var(--accent)}
 .camino li{position:relative}
 .camino .dot{position:absolute;top:6px;left:-31px;width:12px;height:12px;border-radius:999px;border:2px solid var(--accent);background:var(--accent)}
 ul.plain{list-style:none;padding:0;margin:0}
+.ruta-visual{display:flex;align-items:stretch;gap:10px;margin-top:20px}
+.ruta-visual .nodo{flex:1;text-align:center;background:var(--surface);border-radius:var(--radius);padding:16px 10px}
+.ruta-visual .nodo .donde{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0}
+.ruta-visual .nodo .nombre{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.2;margin:6px 0 0}
+.ruta-visual .flecha{align-self:center;color:var(--accent);font-size:28px;line-height:1}
+@media (max-width:480px){.ruta-visual .nodo .nombre{font-size:18px}.ruta-visual .flecha{font-size:22px}}
 </style>
 </head>
 <body>
@@ -555,6 +561,172 @@ function salidaDe(slug, decision) {
   return TODAS[TODAS.findIndex((a) => a.slug === slug) + 1] ?? null;
 }
 
+/* La transición no es un salto: al decidir, el recorrido se detiene a
+   mostrar qué cambió, qué se perdió o quedó llamando, qué huella viaja
+   contigo y por qué aparece la llamada de la siguiente aldea —o por qué
+   todavía no aparece ninguna—. Recién después se llega. */
+const TRANSICIONES = {
+  encuentro: [
+    { cambio: "Escuchaste tres historias antes de contar la tuya. Tu nombre ya suena en la mesa, pero todavía no has decidido con él.",
+      perdida: "Quedó llamando la puerta por la que entraste: nadie te la cerró, y por eso mismo ahora te toca elegir si la cruzas de vuelta o sigues.",
+      huella: "Viaja contigo la silla libre que te acercaron y tu pregunta todavía sin forma, dicha por fin en voz baja.",
+      llamada: "Por eso aparece la Elección. Después de escuchar a todos, la siguiente pregunta ya no es quiénes son los demás: es qué puerta cruzas tú y a cuál renuncias." },
+    { cambio: "Dijiste tu nombre antes que tu historia, y Zian lo repitió despacio, como quien guarda algo que no quiere perder.",
+      perdida: "Tu historia quedó sin contar en la mesa. Esa parte sigue llamando desde el Encuentro; no se perdió, espera su momento.",
+      huella: "Viaja contigo tu nombre dicho en voz alta, antes que cualquier explicación de quién eres.",
+      llamada: "Tu decisión te desvía al Espejo porque nombrar te pone frente a tu propia cara: antes de elegir una vida, toca mirarte sin corregirte." },
+    { cambio: "Te quedaste de pie junto a la puerta. La puerta dejó de parecer salida y se volvió umbral: ni entras del todo ni te vas.",
+      perdida: "Por ahora se perdió el seguir de largo. Lo que quedó llamando es la silla libre, a unos pasos, todavía con tu sitio guardado.",
+      huella: "La huella que queda es tu mano, que sin darte cuenta ya soltó el picaporte.",
+      llamada: "Todavía no aparece otra aldea, y esa es la transición: primero la misión del Encuentro, decir tu nombre en voz alta. De esa voz nacerá la siguiente llamada." },
+  ],
+  eleccion: [
+    { cambio: "Abriste una puerta y aceptaste lo que se cierra. El cuarto que elegiste tiene luz, y la luz también alumbra lo que guardas.",
+      perdida: "La puerta que no cruzaste se cerró a lo lejos y sigue llamando bajito. Elegir implicó perder; esa pérdida viaja contigo, no se esconde.",
+      huella: "Viaja contigo la llave de la puerta elegida y el sonido de la otra, cerrándose.",
+      llamada: "Por eso sigue la Permanencia: lo que elegiste te lleva a mirar qué permanece en ti después de lo vivido, qué plato sigue puesto y qué cajón necesita nombre." },
+    { cambio: "Te quedaste en el pasillo un tiempo más. El pasillo es cómodo y estrecho, y cada día se estrecha un poco.",
+      perdida: "Se perdió, por hoy, la luz de cualquier cuarto. Quedaron llamando todas tus vidas imaginarias a la vez, y ninguna se vive desde el pasillo.",
+      huella: "La huella que queda es la marca de tus pasos yendo y viniendo entre puertas sin abrir ninguna.",
+      llamada: "Todavía no aparece otra aldea: no elegir también te está eligiendo. La sentencia de la Elección —una puerta pequeña y real, y renunciar en voz alta a la otra— es la que rompe el pasillo." },
+    { cambio: "Preguntaste qué vida querría si nadie mirara, y su voz sonó más joven. Tu propia respuesta empezó a sonar detrás de la suya.",
+      perdida: "Quedó llamando la puerta que miras sin abrir, pero ya no por falta de deseo: por el nombre con el que te miras al desear.",
+      huella: "Viaja contigo su respuesta y la tuya, todavía sin decir, moviéndose por dentro.",
+      llamada: "Tu decisión te desvía a la Identidad porque la pregunta cambió: ya no es solo qué puerta, es quién eres cuando dejas de ser lo que los demás esperan." },
+  ],
+  permanencia: [
+    { cambio: "Comiste en el plato de más, en silencio, y al recoger él guardó el segundo plato sin ceremonia.",
+      perdida: "Quedó llamando quien ya no se sienta a esa mesa. No desapareció: cambió de lugar, de la mesa a la memoria.",
+      huella: "Viaja contigo el sabor de una comida compartida en el sitio que nadie ocupaba.",
+      llamada: "Por eso sigue el Espejo: después de ocupar el lugar de otro, toca mirarte en el tuyo y reconocer qué cara es la tuya." },
+    { cambio: "Guardaste el plato en un cajón, despacio. El cajón no fue un olvido: fue un lugar.",
+      perdida: "Se perdió la obligación de ponerlo cada mañana. Lo que quedó llamando ya no exige mesa: pide memoria con nombre.",
+      huella: "Viaja contigo el cajón cerrado sin traición y la respiración de quien suelta un peso.",
+      llamada: "Tu decisión te desvía al Sentido porque soltar sin olvidar deja una pregunta nueva: si ya no vives para lo que fue, ¿qué pequeña cosa hace que hoy valga?" },
+    { cambio: "Contaste qué plato sigues poniendo tú, y tu historia entró en la casa y la hizo un poco más grande.",
+      perdida: "Quedó llamando tu propia mesa, la de tu casa, con su plato de más todavía puesto.",
+      huella: "Viaja contigo lo contado: lo que permanece, compartido, pesa distinto.",
+      llamada: "Tu decisión te hace regresar al Encuentro porque hay historias que primero se dicen en una mesa común. Regresas, pero ya no ocupas el mismo lugar en ella." },
+  ],
+  espejo: [
+    { cambio: "Te miraste en el fragmento que nadie elige: sin pose, con el cansancio y la risa mezclados. No fue tu mejor imagen; fue la primera tuya.",
+      perdida: "Se perdió la imagen perfecta que practicabas para los demás. Quedó llamando, de vez en cuando, en cada escaparate.",
+      huella: "Viaja contigo un fragmento de espejo verdadero, el que devuelve sin corregir.",
+      llamada: "Por eso sigue la Identidad: reconocerte sin pose lleva a preguntarte cómo te llamas cuando nadie te está nombrando." },
+    { cambio: "Apartaste la vista y caminaste sin comprobarte. Los primeros pasos fueron torpes; después el cuerpo recordó que sabe caminar solo.",
+      perdida: "Quedó llamando el espejo roto en tres, con sus tres versiones de ti esperando que elijas una para gustar.",
+      huella: "Viaja contigo el paso sin comprobar, más ligero que cualquier imagen.",
+      llamada: "Tu decisión te hace regresar a la Elección porque caminar sin mirarte te devuelve a tus puertas: ahora eliges con el cuerpo, no con la imagen." },
+    { cambio: "Le pediste a Zian que te dijera quién eres. Él te miró sin apartar los ojos y no te soltó, pero tampoco te nombró por ti.",
+      perdida: "Se perdió el atajo de que otro sostenga tu imagen. Quedó llamando tu nombre, esperando salir de tu boca.",
+      huella: "La huella que queda es su mirada entera, que reconoce sin sustituir: «Puedo reconocerte. Nombrarte por ti, no.»",
+      llamada: "Todavía no aparece otra aldea: quedas atrapado en el Espejo hasta cumplir su sentencia, mirarte sin corregirte y nombrar en voz baja una cosa que sea tuya." },
+  ],
+  habitacion: [
+    { cambio: "Te quedaste junto a la puerta cerrada, sin forzarla y sin salir corriendo. Del otro lado se escuchó algo parecido a una respiración.",
+      perdida: "Se perdió la prisa de resolverlo todo hoy. Quedó llamando lo que hay detrás de la puerta, ya sin llave que lo tape del todo.",
+      huella: "Viaja contigo cinco minutos de compañía contigo, y una palabra, aunque tiemble, para lo que escuchaste.",
+      llamada: "Por eso sigue el Sentido: quedarte junto a tu puerta abre la pregunta de qué pequeña cosa hace que este día valga, sin resolver tu vida entera." },
+    { cambio: "Aceptaste otra taza de té y otra explicación perfecta. La explicación te dejó exactamente donde estabas.",
+      perdida: "Se perdió, por hoy, la ventana que esta casa casi no tiene. Quedó llamando la puerta cerrada, respirando detrás de la lógica.",
+      huella: "La huella que queda es la taza vacía y la frase impecable que ya no te convence igual.",
+      llamada: "Todavía no aparece otra aldea: quedas atrapado en la Habitación hasta cumplir su misión, quedarte junto a tu puerta sin distraerte y nombrar lo que hay del otro lado." },
+    { cambio: "Confesaste qué puerta mantienes cerrada tú. La llave sobre la mesa dejó de parecer un triunfo y empezó a parecer una pregunta.",
+      perdida: "Quedó llamando lo que guardas detrás de tu puerta: recuerdos, platos, relojes detenidos a la hora en que algo terminó.",
+      huella: "Viaja contigo tu confesión dicha en voz alta, que ya no cabe en la agenda llena.",
+      llamada: "Tu decisión te hace regresar a la Permanencia porque tu puerta da a lo que permanece en ti. Antes de abrirla, toca darle un lugar a lo que guarda." },
+  ],
+  sentido: [
+    { cambio: "Dejaste tu piedra en la fuente. Era pequeña y verdadera, y el agua siguió corriendo entre todas las demás.",
+      perdida: "Se perdió la respuesta enorme que buscabas para sostenerte. Quedaron llamando las razones pequeñas, una por día.",
+      huella: "Viaja contigo tu piedra entre las de la fuente, con tu razón de hoy escrita en ella.",
+      llamada: "Por eso sigue la Identidad: tu piedra pregunta quién la dejó. Toca nombrarte tú, no tu papel ni lo que esperan de ti." },
+    { cambio: "Regaste la planta que no da fruto ni flor, sin preguntar para qué. El gesto no resolvió nada y lo cambió todo un poco.",
+      perdida: "Quedó llamando la planta, que seguirá sin dar nada y por eso mismo seguirá recordándote que no todo lo que vale, sirve.",
+      huella: "Viaja contigo la tierra en las manos y un sentido practicado, no encontrado.",
+      llamada: "Tu decisión te desvía a la Transformación porque practicar otro modo de vivir pide andamios: empezar algo torpe y vivo, sin esperar a estar terminado." },
+    { cambio: "Admitiste que hoy no tienes ninguna razón, y la anciana asintió como si eso también contara. Te sentaste a la sombra.",
+      perdida: "Se perdió la obligación de tener una respuesta para merecer sitio. Quedó llamando la fuente, para otro día.",
+      huella: "Viaja contigo el vaso de agua y el permiso de quedarte: hay días en que quedarse ya es la piedra.",
+      llamada: "Tu decisión te hace regresar al Encuentro porque a veces la razón que falta se encuentra en la mesa común, escuchando y siendo escuchado." },
+  ],
+  identidad: [
+    { cambio: "Te quitaste la placa y caminaste sin nombre un rato. La gente te miró de verdad, porque no sabía qué esperar de ti.",
+      perdida: "Se perdió el nombre que te dieron —la fuerte, el que nunca llora— y con él la comodidad de que te presenten antes que tú.",
+      huella: "Viaja contigo el aire nuevo en el cuello y el vértigo de no llevar placa.",
+      llamada: "Por eso sigue la Transformación: caminar sin placa lleva a los andamios, a construirte sin convertirte en alguien completamente distinto." },
+    { cambio: "Te quedaste con la placa, pero le diste la vuelta. Tu historia sigue contigo, pero ya no se lee antes que tú.",
+      perdida: "Quedó llamando el nombre dado, al reverso, esperando los días en que vuelvas a encorvarte bajo él.",
+      huella: "Viaja contigo la placa dada vuelta: cargar tu historia sin que ella te presente.",
+      llamada: "Tu decisión te hace regresar al Espejo porque toca mirarte ya sin la placa de frente: qué cara aparece cuando el nombre ajeno no se lee." },
+    { cambio: "Escribiste tu nombre propio al reverso, con la letra temblando un poco. El custodio guardó silencio, que es su manera de aplaudir.",
+      perdida: "Se perdió la espera de un nombre definitivo. Quedó llamando la pregunta de para qué vivir con el nombre que elegiste hoy.",
+      huella: "Viaja contigo tu nombre escrito por ti, aunque sea por un día.",
+      llamada: "Tu decisión te desvía al Sentido porque nombrarte pregunta para qué: qué piedra pequeña dejas hoy en la fuente con ese nombre." },
+  ],
+  transformacion: [
+    { cambio: "Pusiste un andamio en tu propia casa. La obra hace ruido y levanta polvo, y estar en construcción dejó de sonar a estar roto.",
+      perdida: "Quedó llamando la casa terminada que imaginabas. Se perdió la espera de estar completo para empezar a vivir.",
+      huella: "Viaja contigo un andamio en pie y las manos con polvo de obra propia.",
+      llamada: "Tu decisión te hace regresar al Encuentro porque el ciclo se cierra donde empezó: la mesa es la misma, tú ya no ocupas el mismo lugar en ella." },
+    { cambio: "Guardaste tu vasija perfecta un tiempo más. Sigue hermosa en su repisa, y cada vez que pasas te mira como quien espera.",
+      perdida: "Se perdió, por hoy, el barro entre las manos. Quedó llamando la alfarera que fuiste cuando la pieza salió perfecta.",
+      huella: "La huella que queda es la vasija intacta y el polvo que se le junta sin que nadie la toque.",
+      llamada: "Todavía no aparece otra aldea: guardar lo perfecto te convierte en su guardián. Quedas atrapado entre andamios hasta cumplir la misión, empezar algo torpe y vivo." },
+    { cambio: "Te sentaste al torno y empezaste algo torpe. La pieza salió torcida y viva: esa sí eres tú en este momento.",
+      perdida: "Se perdió la vasija perfecta de antes. Quedó llamando, desde la repisa, la versión de ti que ya no eres.",
+      huella: "Viaja contigo el barro en las manos y una pieza torcida secándose a la vista de todos.",
+      llamada: "Tu decisión te desvía a la Elección porque empezar de nuevo abre un ciclo: con las manos sucias de barro vivo, toca volver a elegir y a renunciar." },
+  ],
+};
+/* Cuando el encargo rompe el círculo de una aldea donde quedaste atrapado,
+   la salida también se explica: amanece la consecuencia y desde ahí nace
+   la siguiente llamada. */
+const SALIDAS_ATRAPADO = {
+  encuentro: {
+    cambio: "Amaneció la consecuencia: dijiste tu nombre en voz alta en la Casa de la Escucha y alguien lo repitió una vez. Ya no suena a préstamo; suena a lugar.",
+    perdida: "Quedó llamando tu historia sin contar, guardada en la mesa para cuando regreses. El umbral ya no te retiene.",
+    huella: "Viaja contigo una silla con tu nombre y tu pregunta dicha fuera de tu cabeza.",
+    llamada: "Por eso ahora sí aparece la Elección: con tu nombre dicho, la siguiente pregunta es qué puerta cruzas tú y a cuál renuncias." },
+  eleccion: {
+    cambio: "Amaneció la consecuencia: elegiste una puerta pequeña y real y renunciaste en voz alta a la otra. El pasillo dejó de estrecharse.",
+    perdida: "La puerta cerrada sigue llamando bajito, como llama todo lo que se pierde al elegir. No te sigue por el pasillo; te espera en la memoria.",
+    huella: "Viaja contigo la llave de la puerta elegida y tu no, dicho sin bajar la mirada.",
+    llamada: "Por eso sigue la Permanencia: lo que elegiste y lo que perdiste te llevan a mirar qué permanece en ti y qué necesita un cajón con nombre." },
+  espejo: {
+    cambio: "Amaneció la consecuencia: te miraste sin corregirte, diez segundos, y nombraste en voz baja una cosa tuya. El espejo dejó de ser un examen.",
+    perdida: "Quedó llamando la imagen perfecta en cada escaparate. Ya sabes reconocerla sin obedecerla.",
+    huella: "Viaja contigo un fragmento de espejo verdadero y tu nombre salido de tu propia boca.",
+    llamada: "Por eso sigue la Habitación: después de mirarte entero, aparece la puerta que mantienes cerrada y la respiración que se escucha detrás." },
+  habitacion: {
+    cambio: "Amaneció la consecuencia: te quedaste junto a tu puerta, sin resolver ni distraerte, y nombraste con una palabra lo que hay del otro lado.",
+    perdida: "Quedó llamando lo que hay tras la puerta, ya nombrado. La cerradura no suena igual que antes.",
+    huella: "Viaja contigo cinco minutos de compañía contigo y esa palabra, aunque tiemble.",
+    llamada: "Por eso sigue el Sentido: nombrar lo que evitabas abre la pregunta de qué pequeña cosa hace que hoy valga, sin resolver tu vida entera." },
+  transformacion: {
+    cambio: "Amaneció la consecuencia: empezaste algo torpe y vivo. La pieza salió torcida y la dejaste secándose a la vista de todos.",
+    perdida: "Quedó llamando la vasija perfecta en su repisa. Ya no eres su guardián; eres alfarero otra vez.",
+    huella: "Viaja contigo el barro en las manos y un andamio en tu propia casa.",
+    llamada: "No aparece otra aldea todavía: el recorrido te regresa a la desviación, con las 52 luces esperando. Desde ahí, perdiéndote, nacerá la siguiente llamada." },
+};
+function indiceDecision(slug, decision) {
+  if (!decision) return -1;
+  var texto = DECISION_ANTERIOR[decision] ?? decision;
+  return ESCENAS[slug]?.opciones.findIndex((o) => o.texto === texto) ?? -1;
+}
+function transicionDe(slug, decision) {
+  var i = indiceDecision(slug, decision);
+  if (i < 0 || !TRANSICIONES[slug]?.[i]) return null;
+  return { indice: i, ruta: RUTAS[slug][i], datos: TRANSICIONES[slug][i], destino: RUTAS[slug][i].destino, tipo: RUTAS[slug][i].tipo };
+}
+function transicionSalidaDe(slug, decision) {
+  var t = transicionDe(slug, decision);
+  if (!t) return null;
+  if (t.ruta.tipo !== "atrapado") return t;
+  var salida = salidaDe(slug, decision);
+  return { indice: t.indice, ruta: t.ruta, datos: SALIDAS_ATRAPADO[slug],
+    destino: salida ? salida.slug : "desviacion", tipo: salida ? "avanza" : "regreso" };
+}
 
 /* Quién es Zian, reestructurado por Petra: aprendió a callar y a observar,
    y eso no lo hace chico. Su silencio es una forma de conocer: sabe mucho
@@ -802,7 +974,7 @@ var huellas = [{ id:1, character_id:1, aldea:"encuentro", tipo:"puerta",
   text:"Sonidos diciendo mi nombre", recogida_por:null, recogida_nota:null,
   created_at:new Date(1797507318732).toISOString() }];
 
-var ui = { tab:"desviacion", selected:null, selected52:null, notice:"",
+var ui = { tab:"desviacion", selected:null, selected52:null, transicion:null, notice:"",
   activeId:1, creando:false, editing:false, step:0, form:null,
   filtro52:"todas", huellaTipo:"mensaje", kind:"pregunta",
   confirmReset:false, confirmDelete:false, error:"", huellaError:"",
@@ -1310,7 +1482,7 @@ function queEncuentrasHTML(aldea){
   filas.push(["Las huellas", "Lo que otros viajeros dejaron movido aquí —una tabla, una etiqueta, una puerta entreabierta, un relevo— y el sitio para dejar lo tuyo a quien venga después."]);
   filas.push(["Por dónde se sale", destinos.length
     ? "Tus decisiones dibujan la salida: pueden llevarte a " + destinos.join(", ") +
-      ", hacerte regresar… o dejarte atrapado aquí hasta cumplir tu encargo. Y siempre queda el regreso a la desviación."
+      ", hacerte regresar… o dejarte atrapado aquí hasta cumplir tu encargo. Nunca es un salto: al decidir vives primero la transición —qué cambió, qué quedó llamando, qué huella viaja contigo, cómo se mueve Zian y por qué te llama la siguiente aldea— y recién después llegas. Y siempre queda el regreso a la desviación."
     : "Cumpliendo tu encargo, o regresando a la desviación."]);
   filas.push(["Lo que se mueve en ti", aldea.movimiento]);
   return '<section aria-label="Qué encuentras en ' + esc(aldea.nombre) + '" class="card card20 mt6">' +
@@ -1489,21 +1661,40 @@ function aldeaHTML(d){
       (chosenIndex >= 0
         ? '<p class="lead italic mt4">' + esc(escena.opciones[chosenIndex].consecuencia) + "</p>" : "");
     if (ruta){
-      html += '<div role="status" class="' + (atrapado ? "trap" : "card") + ' mt4">' +
-        '<p class="kicker2" style="color:' + (atrapado ? "#fca5a5" : ap.acento) + '">' +
-          esc(RUTA_LABEL[ruta.tipo]) + (destino ? " · " + esc(destino.nombre) : "") + "</p>" +
-        '<p class="lead italic mt1">' + esc(ruta.aviso) + "</p>";
+      var trans = cumplida ? transicionSalidaDe(aldea.slug, prog.decision)
+        : transicionDe(aldea.slug, prog.decision);
+      var destinoTrans = trans && trans.destino !== "desviacion"
+        ? TODAS.find(function(a){ return a.slug === trans.destino; }) || null : null;
+      html += '<div role="status" id="transicion-ruta" class="' + (atrapado ? "trap" : "card") + ' mt4">' +
+        '<p class="kicker2" style="color:' + (atrapado ? "#fca5a5" : ap.acento) + '">La transición · ' +
+          esc(cumplida && ruta.tipo === "atrapado" ? "El círculo se rompió"
+            : RUTA_LABEL[ruta.tipo]) +
+          (destinoTrans ? " · " + esc(destinoTrans.nombre)
+            : trans && trans.destino === "desviacion" ? " · La desviación del mapa" : "") + "</p>" +
+        '<p class="lead italic mt1">' + esc(cumplida && ruta.tipo === "atrapado"
+          ? "Cumplir tu encargo rompió el círculo. Esta es la transición que te saca de aquí:"
+          : ruta.aviso) + "</p>";
+      if (trans){
+        html += '<dl class="filas">' +
+          "<div><dt>Qué cambió con tu decisión</dt><dd>" + esc(trans.datos.cambio) + "</dd></div>" +
+          "<div><dt>Qué se perdió o quedó llamando</dt><dd>" + esc(trans.datos.perdida) + "</dd></div>" +
+          "<div><dt>La huella que viaja contigo</dt><dd>" + esc(trans.datos.huella) + "</dd></div>" +
+          "<div><dt>" + esc(atrapado ? "Por qué todavía no aparece otra aldea"
+            : "Por qué te llama la siguiente aldea") + "</dt><dd>" + esc(trans.datos.llamada) + "</dd></div></dl>";
+      }
       if (atrapado){
-        html += '<p class="small red mt2">No hay camino de salida por ahora: cumple la ' +
+        html += '<p class="small red mt3">No hay camino de salida por ahora: cumple la ' +
           esc(viaje ? viaje.tipo.toLowerCase() : "misión") +
           " de esta aldea para romper el círculo, o vuélvela a vivir desde el principio.</p>";
-      } else if (destino && !cumplida){
-        html += '<div class="mt3" style="display:flex;flex-wrap:wrap;gap:12px">' +
-          '<button type="button" class="btn-gold btn-inline" data-act="enter" data-arg="' + destino.slug +
-          '" aria-label="Seguir el camino a ' + esc(destino.nombre) + '">Seguir el camino a ' + esc(destino.nombre) + " →</button>" +
+      } else if (trans){
+        html += '<div class="mt4" style="display:flex;flex-wrap:wrap;gap:12px">' +
+          '<button type="button" class="btn-gold btn-inline" data-act="transicion" data-arg="' + trans.destino +
+          '" aria-label="Vivir la transición ' + esc(destinoTrans ? "hacia " + destinoTrans.nombre : "de regreso a la desviación") + '">' +
+          esc(destinoTrans ? "Vivir la transición hacia " + destinoTrans.nombre
+            : "Vivir el regreso a la desviación") + " →</button>" +
           '<button type="button" class="btn-outline btn-inline" data-act="tab" data-arg="aldeas52" aria-label="Ver este camino entre las 52 aldeas">Verlo entre las 52</button></div>' +
-          '<p class="small dim mt2">Puedes seguir el camino ahora y volver después por la ' +
-          esc(viaje ? viaje.tipo.toLowerCase() : "misión") + " de esta aldea.</p>";
+          (cumplida ? "" : '<p class="small dim mt2">La transición te lleva a la siguiente aldea explicándote el camino; puedes volver después por la ' +
+            esc(viaje ? viaje.tipo.toLowerCase() : "misión") + " de esta aldea.</p>");
       }
       html += "</div>";
     }
@@ -1524,11 +1715,11 @@ function aldeaHTML(d){
             ? '<p class="small accent mt3">La ' + esc(viaje.tipo.toLowerCase()) +
               " cumplida rompió el círculo: ya puedes salir de " + esc(aldea.nombre) + ".</p>" : "") +
           (nextAldea
-            ? '<button type="button" class="btn-gold mt4" data-act="enter" data-arg="' + nextAldea.slug +
-              '" aria-label="Seguir a ' + esc(nextAldea.nombre) + '">' +
-              esc(ruta && ruta.tipo === "atrapado" ? "Salir hacia" : "Seguir el camino a") + " " +
+            ? '<button type="button" class="btn-gold mt4" data-act="transicion" data-arg="' + nextAldea.slug +
+              '" aria-label="Vivir la transición hacia ' + esc(nextAldea.nombre) + '">' +
+              esc(ruta && ruta.tipo === "atrapado" ? "Salir por la transición hacia" : "Vivir la transición hacia") + " " +
               esc(nextAldea.nombre) + " →</button>"
-            : '<button type="button" class="btn-gold mt4" data-act="volver">Regresar a la desviación</button>') +
+            : '<button type="button" class="btn-gold mt4" data-act="transicion" data-arg="desviacion" aria-label="Vivir el regreso a la desviación">Vivir el regreso a la desviación →</button>') +
           '<button type="button" class="btn-outline mt3" data-act="tab" data-arg="aldeas52" aria-label="Ver las 52 aldeas">Ver las 52 aldeas</button></div>';
       } else if (missionStatus === "en_curso"){
         html += '<form data-form="mission" class="mt4">' +
@@ -1599,6 +1790,108 @@ function aldeaHTML(d){
     html += '<div class="mt8"><h3 class="h-2xl">Lo que guardaste aquí</h3>' +
       '<ul class="plain" style="display:grid;gap:16px;margin-top:12px">' +
       entries.slice().reverse().map(function(e){ return entryItemHTML(e, false); }).join("") + "</ul></div>";
+  }
+  return html + "</section>";
+}
+
+
+/* ===== la transición entre aldeas ===== */
+function transicionHTML(d){
+  var tr = ui.transicion;
+  var desde = TODAS.find(function(a){ return a.slug === tr.desde; });
+  var destino = tr.destino === "desviacion" ? null
+    : TODAS.find(function(a){ return a.slug === tr.destino; }) || null;
+  var c = character();
+  var prog = progressOf(desde.slug);
+  var viaje = VIAJE[desde.slug];
+  var escena = ESCENAS[desde.slug];
+  var trans = tr.cumplida ? transicionSalidaDe(desde.slug, prog && prog.decision)
+    : transicionDe(desde.slug, prog && prog.decision);
+  if (!trans){
+    return '<section aria-label="La transición" class="mt4">' +
+      '<h2 class="h-3xl">La transición</h2>' +
+      '<p class="lead italic dim mt3">Todavía no hay una decisión que dibuje este camino.</p>' +
+      '<button type="button" class="btn-gold mt4" data-act="volvertransicion">Volver a ' +
+      esc(desde.nombre) + "</button></section>";
+  }
+  var datos = trans.datos;
+  var atrapado = !tr.cumplida && trans.ruta.tipo === "atrapado";
+  var opcion = escena.opciones[trans.indice];
+  var zian = ZIAN[desde.slug];
+  var movZian = zian ? (tr.cumplida ? zian.cumplida : zian.decisiones[trans.indice]) : null;
+  var apDesde = aparienciaDe(desde.slug);
+  var apDestino = destino ? aparienciaDe(destino.slug) : aparienciaDe("encuentro");
+  var titulo = atrapado ? "Todavía no sales de " + desde.nombre
+    : destino ? "De " + desde.nombre.replace("La Aldea ", "la ") + " a " + destino.nombre.replace("La Aldea ", "la ")
+    : "De " + desde.nombre.replace("La Aldea ", "la ") + " de regreso a la desviación";
+  var html = '<section aria-label="La transición desde ' + esc(desde.nombre) + '" class="mt4">' +
+    '<p class="kicker2">La transición · No es un salto</p>' +
+    '<h2 class="h-4xl mt1">' + esc(titulo) + "</h2>" +
+    '<p class="lead italic dim mt3">' + esc(tr.cumplida
+      ? "Cumpliste tu encargo y amaneció la consecuencia. Antes de llegar a la siguiente aldea, el camino se explica:"
+      : atrapado
+        ? "Tu decisión te dejó atrapado aquí. Antes de cualquier otra aldea, el camino se explica:"
+        : "Tu decisión ya te puso en camino. Antes de llegar, la transición se vive y se explica:") + "</p>" +
+    '<div class="ruta-visual" aria-label="Camino de ' + esc(desde.nombre) + " a " +
+      esc(destino ? destino.nombre : atrapado ? desde.nombre : "la desviación del mapa") + '">' +
+      '<div class="nodo" style="border-top:3px solid ' + apDesde.acento + '">' +
+        '<p class="donde">Sales de</p><p class="nombre">' + esc(desde.nombre) + "</p>" +
+        '<p class="small dim mt1">' + esc(desde.pregunta) + "</p></div>" +
+      '<span class="flecha" aria-hidden="true">' + (atrapado ? "↩" : trans.tipo === "regreso" ? "↩" : "→") + "</span>" +
+      '<div class="nodo" style="border-top:3px solid ' + apDestino.acento + '">' +
+        '<p class="donde">' + esc(atrapado ? "Quedas en" : destino ? "Te llama" : "Regresas a") + "</p>" +
+        '<p class="nombre">' + esc(atrapado ? desde.nombre
+          : destino ? destino.nombre : "La desviación del mapa") + "</p>" +
+        '<p class="small dim mt1">' + esc(atrapado
+          ? "Hasta cumplir su " + (viaje ? viaje.tipo.toLowerCase() : "misión")
+          : destino ? destino.pregunta
+          : "El lugar desde el que las 52 se van entendiendo") + "</p></div></div>" +
+    '<div class="card card20 mt5">' +
+      '<p class="kicker2">Tu decisión en ' + esc(desde.nombre) + "</p>" +
+      '<p class="lead mt1">«' + esc(opcion.texto) + "»</p>" +
+      '<p class="lead italic dim mt2">' + esc(opcion.consecuencia) + "</p>" +
+      (tr.cumplida && viaje
+        ? '<p class="lead italic mt3">' + esc(viaje.sello) + "</p>" +
+          '<p class="small accent mt2">Recogiste en el camino: ' + esc(viaje.objeto) + "</p>" +
+          (prog && prog.mission_note
+            ? '<p class="dim mt2">Así la cumpliste: «' + esc(prog.mission_note) + "»</p>" : "")
+        : "") +
+      '<dl class="filas mt4">' +
+        "<div><dt>Qué cambió</dt><dd>" + esc(datos.cambio) + "</dd></div>" +
+        "<div><dt>Qué se perdió o quedó llamando</dt><dd>" + esc(datos.perdida) + "</dd></div>" +
+        "<div><dt>La huella que viaja contigo</dt><dd>" + esc(datos.huella) + "</dd></div>" +
+        "<div><dt>" + esc(atrapado ? "Por qué todavía no aparece otra aldea"
+          : destino ? "Por qué aparece la llamada de " + destino.nombre
+          : "Por qué el camino regresa a la desviación") + "</dt><dd>" + esc(datos.llamada) + "</dd></div>" +
+      "</dl></div>";
+  if (movZian){
+    html += '<section aria-label="Cómo se mueve Zian en esta transición" class="zian-card">' +
+      '<div class="flexrow">' + avatar(ARTE.zian, "Zian", "a56") + "<div>" +
+      '<p class="kicker2">Zian en la transición</p>' +
+      '<h3 class="h-2xl">' + esc(personalizar(movZian.titulo, c)) + "</h3></div></div>" +
+      '<p class="mt3" style="line-height:1.6;color:rgba(243,234,216,.9)">' +
+        esc(personalizar(movZian.gesto, c)) + "</p>" +
+      '<p role="status" class="small dim mt3">' + esc(textoZian(d)) + "</p></section>";
+  }
+  html += '<section aria-label="El mapa en esta transición" class="mt8">' +
+    '<p class="kicker2">El mapa</p><h3 class="h-3xl mt1">Así se mueve el camino</h3>' +
+    '<p class="small dim mt1">El camino dorado es el que tu decisión acaba de abrir. Tu avatar marca dónde estás tú y el de la etiqueta dorada marca dónde está Zian: no siempre coinciden, porque él se mueve con criterio propio.</p>' +
+    mapaHTML(d, true) + "</section>";
+  if (atrapado){
+    html += '<button type="button" class="btn-gold mt6" data-act="volvertransicion" aria-label="Volver a ' +
+      esc(desde.nombre) + " a cumplir su " + esc(viaje ? viaje.tipo.toLowerCase() : "misión") + '">' +
+      "Volver a " + esc(desde.nombre) + " y cumplir su " +
+      esc(viaje ? viaje.tipo.toLowerCase() : "misión") + " →</button>" +
+      '<p class="small dim center mt2">Al cumplirla, la transición de salida te llevará a la siguiente aldea explicándote qué cambió al amanecer.</p>';
+  } else {
+    html += '<button type="button" class="btn-gold mt6" style="padding:16px 20px;font-size:18px" data-act="llegar" aria-label="' +
+      esc(destino ? "Llegar a " + destino.nombre : "Regresar a la desviación del mapa") + '">' +
+      esc(destino ? "Llegar a " + destino.nombre : "Regresar a la desviación") + " →</button>" +
+      '<button type="button" class="btn-outline mt3" data-act="volvertransicion" aria-label="Quedarme en ' +
+      esc(desde.nombre) + ' por ahora">Quedarme en ' + esc(desde.nombre) + " por ahora</button>" +
+      '<p class="small dim center mt2">' + esc(tr.cumplida
+        ? "Quedarte te deja dejar tu huella aquí para quien venga después; la llamada de la siguiente aldea seguirá abierta."
+        : "Quedarte te deja cumplir primero el encargo de esta aldea o cambiar tu decisión; el camino que abriste seguirá dibujado en el mapa.") + "</p>";
   }
   return html + "</section>";
 }
@@ -1680,6 +1973,10 @@ function las52HTML(d){
         (ruta ? '<p class="small accent mt1">' + esc(RUTA_LABEL[ruta.tipo]) +
           esc(ruta.tipo !== "atrapado" ? ": " + nombreDe(ruta.destino)
             : p.mission_status === "cumplida" ? " · círculo roto al cumplir" : " · sigues ahí") + "</p>" : "") +
+        ((function(){ var tr = p.mission_status === "cumplida"
+            ? transicionSalidaDe(a.slug, p.decision) : transicionDe(a.slug, p.decision);
+          return tr ? '<p class="small dim mt1"><span class="accent">Transición:</span> ' +
+            esc(tr.datos.cambio) + " " + esc(tr.datos.llamada) + "</p>" : ""; })()) +
         (viaje && p.mission_status !== "sin_aceptar"
           ? '<p class="mt1"><span class="dim">' + esc(viaje.tipo) + ":</span> " + esc(viaje.titulo) +
             (p.mission_status === "cumplida" ? " · Recogiste: " + esc(viaje.objeto) : "") + "</p>" : "") +
@@ -1940,12 +2237,12 @@ function viajeroHTML(d){
 function notice(s){ ui.notice = s; }
 function elegir(id){
   var c = characters.find(function(x){ return x.id === id; }); if (!c) return;
-  ui.activeId = id; ui.creando = false; ui.editing = false; ui.confirmDelete = false;
+  ui.activeId = id; ui.creando = false; ui.editing = false; ui.confirmDelete = false; ui.transicion = null;
   notice("Ahora entras al libro como " + c.name + ". Su recorrido es el tuyo; las huellas de los demás te esperan en las aldeas.");
   render();
 }
 function crearOtro(){
-  ui.creando = true; ui.editing = false; ui.selected = null; ui.selected52 = null;
+  ui.creando = true; ui.editing = false; ui.selected = null; ui.selected52 = null; ui.transicion = null;
   ui.tab = "viajero"; ui.step = 0; ui.formError = "";
   ui.form = { name:"", figura:"", don:"", herida:"", objeto:"", pregunta:"", gesto:"", frase:"" };
   render(true);
@@ -1960,7 +2257,7 @@ function volverADesviacion(){
         ": conoce el camino de vuelta de memoria. Llega un poco después que tú, te reconoce junto al letrero que apunta en círculo y mira contigo las 52 luces, sin contarlas.");
     }
   }
-  ui.selected = null; ui.selected52 = null; ui.tab = "desviacion"; ui.estado52Sel = null;
+  ui.selected = null; ui.selected52 = null; ui.transicion = null; ui.tab = "desviacion"; ui.estado52Sel = null;
   notice("Regresaste a la desviación. Todos los caminos de este lugar vuelven aquí.");
   render(true);
 }
@@ -2017,6 +2314,7 @@ function perderse(){
   notice(regreso
     ? "El camino se cerró sobre sí mismo: regresaste a " + nm + ". La desviación te hace volver."
     : "Te perdiste y apareciste en " + nm + ".");
+  ui.transicion = null;
   var habitable = destino.slug ? TODAS.find(function(a){ return a.slug === destino.slug; }) : null;
   if (habitable && !d.atrapadoEn){ ui.selected = habitable.slug; ui.selected52 = null; }
   else { ui.selected52 = numero; ui.selected = null; ui.estado52Sel = null; }
@@ -2025,20 +2323,39 @@ function perderse(){
 }
 function aldeaActual(){ return TODAS.find(function(a){ return a.slug === ui.selected; }); }
 var actions = {
-  tab: function(arg){ ui.tab = arg; ui.selected = null; ui.selected52 = null;
+  tab: function(arg){ ui.tab = arg; ui.selected = null; ui.selected52 = null; ui.transicion = null;
     ui.estado52Sel = null; render(true); },
-  irmapa: function(){ ui.selected = null; ui.selected52 = null; ui.tab = "desviacion";
+  irmapa: function(){ ui.selected = null; ui.selected52 = null; ui.transicion = null; ui.tab = "desviacion";
     render(); requestAnimationFrame(function(){
       var el = document.getElementById("mapa-zian");
       if (el) el.scrollIntoView({ behavior:"smooth", block:"start" }); }); },
-  enter: function(arg){ ui.selected = arg; ui.selected52 = null;
+  enter: function(arg){ ui.selected = arg; ui.selected52 = null; ui.transicion = null;
     ui.confirmReset = false; ui.error = ""; ui.huellaError = ""; ui.missionError = "";
     render(true); },
-  open52: function(arg){ ui.selected52 = Number(arg); ui.selected = null;
+  open52: function(arg){ ui.selected52 = Number(arg); ui.selected = null; ui.transicion = null;
     ui.estado52Sel = null; ui.error = ""; render(true); },
   elegir: function(arg){ elegir(Number(arg)); },
   crear: function(){ crearOtro(); },
   volver: function(){ volverADesviacion(); },
+  transicion: function(arg){
+    var desde = ui.selected; if (!desde) return;
+    var prog = progressOf(desde);
+    ui.transicion = { desde: desde, destino: arg,
+      cumplida: !!(prog && prog.mission_status === "cumplida") };
+    render(true); },
+  llegar: function(){
+    var tr = ui.transicion; if (!tr) return;
+    var destino = tr.destino; ui.transicion = null;
+    if (destino === "desviacion"){ volverADesviacion(); return; }
+    ui.selected = destino; ui.selected52 = null;
+    ui.confirmReset = false; ui.error = ""; ui.huellaError = ""; ui.missionError = "";
+    var aldea = TODAS.find(function(a){ return a.slug === destino; });
+    notice("Llegaste a " + nombreDe(destino) + (aldea ? ". Su pregunta te recibe: " + aldea.pregunta : ""));
+    render(true); },
+  volvertransicion: function(){
+    var tr = ui.transicion; if (!tr) return;
+    ui.selected = tr.desde; ui.transicion = null;
+    render(true); },
   perderse: function(){ perderse(); },
   filtro52: function(arg){ ui.filtro52 = arg; render(); },
   estado52: function(arg){ ui.estado52Sel = arg; render(); },
@@ -2075,12 +2392,12 @@ var actions = {
     var r = RUTAS[aldea.slug][i]; var mz = zian ? zian.decisiones[i] : null;
     if (mz && i !== chosenIndex)
       registrarZian(mz.hasta, "decision", personalizar(mz.titulo, c), personalizar(mz.gesto, c));
+    ui.transicion = { desde: aldea.slug, destino: r.destino, cumplida: false };
     notice(r.tipo === "atrapado"
-      ? "Quedaste atrapado en " + aldea.nombre + ". Su encargo es tu salida." +
-        (mz ? " " + personalizar(mz.titulo, c) + "." : "")
-      : "Decidiste. Tu camino se abre hacia " + nombreDe(r.destino) + "." +
-        (mz ? " Y Zian se movió: " + personalizar(mz.titulo, c).toLowerCase() + "." : ""));
-    render(); },
+      ? "Quedaste atrapado en " + aldea.nombre + ". La transición te explica por qué todavía no sales y cuál es tu salida."
+      : "Decidiste. La transición te lleva hacia " + nombreDe(r.destino) +
+        " explicándote qué cambió, qué quedó llamando y por qué aparece esa llamada.");
+    render(true); },
   accept: function(){
     var aldea = aldeaActual(); var viaje = VIAJE[aldea.slug];
     touchProgress(aldea.slug).mission_status = "en_curso";
@@ -2158,10 +2475,13 @@ var forms = {
     var nextAldea = salidaDe(aldea.slug, prog.decision);
     if (zian) registrarZian(nextAldea ? nextAldea.slug : "desviacion", "encargo_cumplido",
       personalizar(zian.cumplida.titulo, c), personalizar(zian.cumplida.gesto, c));
-    notice(viaje.tipo + " cumplida en " + aldea.nombre + ". Recogiste: " + viaje.objeto + "." +
-      (zian ? " " + personalizar(zian.cumplida.titulo, c) + "." : ""));
+    ui.transicion = { desde: aldea.slug,
+      destino: nextAldea ? nextAldea.slug : "desviacion", cumplida: true };
+    notice(viaje.tipo + " cumplida en " + aldea.nombre + ". Recogiste: " + viaje.objeto +
+      ". La transición te lleva " + (nextAldea ? "hacia " + nextAldea.nombre : "de regreso a la desviación") +
+      " explicándote qué cambió al amanecer.");
     delete savedInputs.cumplimiento;
-    render(); },
+    render(true); },
   huella: function(form){
     var aldea = aldeaActual(); var c = character();
     var text = document.getElementById("huella-mundo").value.trim();
@@ -2241,10 +2561,12 @@ function restore(){
 function render(scrollTop){
   snapshot();
   var d = derived();
-  var key = ui.tab + "|" + ui.selected + "|" + ui.selected52 + "|" + ui.activeId;
+  var key = ui.tab + "|" + ui.selected + "|" + ui.selected52 + "|" + ui.activeId +
+    "|" + (ui.transicion ? ui.transicion.desde + ">" + ui.transicion.destino : "");
   if (key !== viewKey){ viewKey = key; }
   var body;
-  if (ui.selected) body = aldeaHTML(d);
+  if (ui.transicion) body = transicionHTML(d);
+  else if (ui.selected) body = aldeaHTML(d);
   else if (ui.selected52 !== null) body = aldea52HTML(d);
   else if (ui.tab === "desviacion") body = desviacionHTML(d);
   else if (ui.tab === "aldeas52") body = las52HTML(d);
@@ -2255,7 +2577,7 @@ function render(scrollTop){
   var tabs = [["desviacion","Desviación"],["aldeas52","Las 52"],
     ["viajero","Viajeros"],["personajes","Personajes"]];
   document.getElementById("tabs").innerHTML = tabs.map(function(t){
-    var on = ui.tab === t[0] && !ui.selected && ui.selected52 === null;
+    var on = ui.tab === t[0] && !ui.selected && ui.selected52 === null && !ui.transicion;
     return '<button type="button" data-act="tab" data-arg="' + t[0] + '" aria-label="' + t[1] + '"' +
       (on ? ' aria-current="page" class="on"' : "") + ">" + t[1] + "</button>";
   }).join("");
