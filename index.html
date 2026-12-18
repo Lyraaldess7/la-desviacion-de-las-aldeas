@@ -5769,9 +5769,9 @@ function viajeroHTML(d){
         " Zian está en " + lugarDe(d.posicionZian) + "."
       : "Cumpliste los encargos de las aldeas habitables. Lo que sigue es perderte entre las 52 desde la desviación.") + "</p>" +
       '<div class="mt4" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">' +
-      '<button type="button" class="btn-gold btn-inline" data-act="entrarhistoria" aria-label="Entrar a la historia: ' +
+      '<button type="button" class="btn-gold btn-inline" data-act="entrarhistoria" aria-label="Empezar el viaje: ' +
       esc(d.siguiente && d.puedeEntrar(d.siguiente.slug) ? d.siguiente.nombre : "La Aldea del Encuentro") +
-      '">Entrar a la historia →</button>' +
+      '">Empezar el viaje →</button>' +
       '<button type="button" class="btn-outline btn-inline" data-act="editar" aria-label="Editar mi personaje">Editar mi personaje</button>' +
       "</div>";
     html += '<section aria-label="Tu información" class="borrar-info">' +
