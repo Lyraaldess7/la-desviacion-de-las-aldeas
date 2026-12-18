@@ -2109,8 +2109,8 @@ nav.tabs .tab-label{line-height:1.1}
 .nacimiento-luz img{width:72%;height:72%;border-radius:999px;object-fit:cover;
   border:3px solid var(--sun);box-shadow:0 0 54px rgba(255,205,92,.65),0 18px 40px rgba(2,32,20,.5);
   animation:nacer 1.6s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes nacer{from{opacity:0;transform:scale(.62);filter:brightness(2.4) saturate(.4)}
-  to{opacity:1;transform:scale(1);filter:brightness(1) saturate(1)}}
+@keyframes nacer{from{opacity:0;transform:scale(.62)}
+  to{opacity:1;transform:scale(1)}}
 .recarga{height:10px;border-radius:999px;background:rgba(205,238,218,.18);
   overflow:hidden;margin:24px auto 0;max-width:420px}
 .recarga span{display:block;height:100%;width:0;border-radius:999px;
@@ -2197,6 +2197,8 @@ nav.tabs .tab-label{line-height:1.1}
 .grupo-rasgos .chips{margin-top:8px}
 .btn-reimaginar{margin-top:14px}
 .nacimiento .capsula-grande{margin:26px auto 0;animation:nacer 1.6s cubic-bezier(.2,1.4,.4,1) both}
+.nacimiento .capsula-brillo{display:none}
+.nacimiento .capsula-grande img{opacity:1;filter:none}
 .viajero-capsula{display:flex;justify-content:center;margin-top:22px}
 .token .capsula{box-shadow:0 10px 24px rgba(2,32,20,.55),0 0 20px rgba(255,217,122,.35)}
 .presencia-quienes .capsula-mini{width:40px;height:52px}
@@ -2286,7 +2288,8 @@ img:not(.cargada){opacity:.28;filter:saturate(.55) brightness(.8)}
 img.cargada{opacity:1}
 .closed-banner>img.cargada{filter:brightness(.5) saturate(.32) hue-rotate(12deg) contrast(1.06)}
 .detail-banner.closed-banner>img.cargada{filter:brightness(.6) saturate(.42) hue-rotate(12deg)}
-#app.vista-entra>header{animation:vista-entra .5s ease both}
+#app.vista-entra>header{animation:vista-entra-cabecera .5s ease both}
+@keyframes vista-entra-cabecera{from{opacity:.3;transform:translate(-50%,12px) scale(.996)}to{opacity:1;transform:translate(-50%,0)}}
 #app.vista-entra>section,#app.vista-entra>div:not(.notice-toast),#app.vista-entra>details,#app.vista-entra>form{animation:vista-entra .58s ease .06s both}
 @keyframes vista-entra{from{opacity:.3;transform:translateY(12px) scale(.996)}to{opacity:1;transform:none}}
 #app.foco-nuevo .panel-aldea{animation:panel-entra .45s ease both}
@@ -4242,11 +4245,11 @@ function nacimientoHTML(){
     capsulaHTML(c.avatar_url || avatarDesdeDescripcion(c), c.name, "capsula-grande", c.color) +
     '<p class="small dim mt3 avatar-resumen">' + esc(resumenAvatar(c)) + "</p>" +
     '<div class="recarga" aria-hidden="true"><span></span></div>' +
-    '<p class="lead mt5">Tu luz se enciende. Las aldeas ya saben cómo llamarte.</p>' +
-    (c.descripcion ? '<p class="dim mt2">' + esc(c.descripcion) + "</p>" : "") +
+    '<p class="lead mt5">Tu luz se enciende. Las aldeas ya saben cómo llamarte. Tu viaje empieza en La Aldea del Encuentro, donde Zian te espera.</p>' +
+    '<button type="button" class="btn-gold inicio-btn" data-act="entrarhistoria" data-arg="encuentro" aria-label="Empezar el viaje como ' +
+    esc(c.name) + ': entrar directamente a La Aldea del Encuentro">Empezar el viaje →</button>' +
+    (c.descripcion ? '<p class="dim mt5">' + esc(c.descripcion) + "</p>" : "") +
     '<blockquote class="voz mt5" style="text-align:left">«' + esc(c.frase) + "»</blockquote>" +
-    '<button type="button" class="btn-gold inicio-btn" data-act="entrarhistoria" data-arg="encuentro" aria-label="Entrar a la historia como ' +
-    esc(c.name) + ': La Aldea del Encuentro">Entrar a la historia →</button>' +
     '<details class="despliegue" style="text-align:left"><summary>Otras formas de seguir</summary>' +
     '<div class="despliegue-cuerpo acciones-secundarias">' +
     (ui.volverA && ui.volverA.selected
@@ -6386,10 +6389,10 @@ var actions = {
         es_mio: true });
       characters.push(nuevo); perChar[nuevo.id] = blankPerChar();
       ui.creando = false; ui.editing = false; ui.step = 0; ui.activeId = nuevo.id;
-      ui.tab = "desviacion"; ui.selected = null; ui.selected52 = null; ui.transicion = null;
+      ui.tab = "viajero"; ui.selected = null; ui.selected52 = null; ui.transicion = null;
       ui.nacimiento = true; ui.guiaZian = null; ui.moverEn = null; ui.huellaMoverInicio = false;
       ui.posicionEnMapa = NODOS.encuentro;
-      notice(nuevo.name + " ya habita el libro. Su avatar nació de su descripción y ya puede explorar.");
+      notice(nuevo.name + " ya habita el libro. Su viaje empieza en La Aldea del Encuentro.");
     } else {
       Object.assign(c, ui.form, {
         avatar_url: avatarDesdeDescripcion(ui.form),
@@ -6628,7 +6631,7 @@ function render(scrollTop){
     : ui.selected52 !== null && d.salio ? "aldea52" : ui.tab);
   document.getElementById("app").innerHTML =
     (ui.nacimiento && character()
-      ? entradaHeaderHTML("Zian y Mover te reciben. Tu luz se enciende y ya puedes explorar.")
+      ? entradaHeaderHTML("Zian y Mover te reciben. Tu viaje empieza en La Aldea del Encuentro.")
       : enInicio
       ? entradaHeaderHTML("Te invitamos a recorrer juntos estos lugares. Son lugares de conexión y de aprendizaje.", true)
       : entrada ? entradaHeaderHTML() : headerHTML(d)) + body +
