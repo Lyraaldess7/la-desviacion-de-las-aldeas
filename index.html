@@ -2135,7 +2135,7 @@ const HUELLA_GUIA = {
 
 const ESCENAS = {
   encuentro: {
-    llegada: "Llegas a plena mañana y ya te están esperando. En la Casa de la Escucha, entre casas-invernadero y huertos, hay una mesa larga puesta, una silla libre para ti y viajeros que hablan en voz baja, como si cada historia pesara distinto. Zian está de pie junto a la ventana, entero, observando quién entra. Conoce esta casa, conoce las aldeas que se abren desde ella, y sabe iniciar un encuentro: dice solo las palabras que puede cumplir. El lunar de su pómulo, cerca del ojo, es lo primero que la luz le reconoce.",
+    llegada: "Llegas a plena mañana y ya te están esperando. En la Casa de la Escucha, entre casas-invernadero y huertos, hay una mesa larga puesta, una silla libre para ti y viajeros que hablan en voz baja. Cada historia pesa distinto. Zian está de pie junto a la ventana, entero, observando quién entra. Conoce esta casa, conoce las aldeas que se abren desde ella, y sabe iniciar un encuentro: dice solo las palabras que puede cumplir. El lunar de su pómulo, cerca del ojo, es lo primero que la luz le reconoce.",
     encuentro: "El custodio no te pregunta de dónde vienes. Te sirve agua, te mira un momento y deja una silla libre a tu lado, sin decir para quién es.",
     voz: "«Aquí nadie llega sabiendo qué viene a buscar. ¿Qué traes contigo que todavía no tiene nombre?»",
     opciones: [
@@ -2145,13 +2145,13 @@ const ESCENAS = {
     ],
   },
   eleccion: {
-    llegada: "La aldea tiene dos plazas y ninguna calle recta: cada camino se bifurca entre casas-invernadero en terrazas, cada puerta de un color distinto. En una puerta azul hay una mesa puesta para dos: te están esperando. En las ventanas cuelgan cartas sin enviar, mudanzas sin hacer, vidas enteras dobladas como ropa guardada.",
-    encuentro: "Una mujer te muestra su casa: tiene siete cuartos, uno por cada vida que imaginó. Duerme en el pasillo. «Así no renuncio a ninguna», dice, y sonríe con cansancio.",
-    voz: "«¿Y tú? ¿Qué puerta llevas años mirando sin abrir, porque abrirla cerraría las demás?»",
+    llegada: "Dos plazas. Ninguna calle recta. Las puertas respiran entre casas-invernadero en terrazas: una huele a tierra mojada; otra, a cuarto cerrado. Junto a una mesa puesta queda una silla vacía. En el centro, Zian apretó una moneda cerrada en el puño; la había recogido del suelo sin mirarla. El custodio permaneció frente a él, en silencio.",
+    encuentro: "El nombre pasó de boca en boca: consejero sin lugar. Zian lo dejó caer al suelo. Abrió la mano. No miró la cara de la moneda; miró su palma marcada. «Zian», dijo. Nadie corrigió. Nadie aplaude. Una mujer dejó una silla vacía junto a la mesa. El custodio se apartó. Zian cruzó con la moneda abierta, sin esconderla. Del otro lado, el aire le entró distinto en el pecho. La mujer de los siete cuartos escucha desde su puerta azul; duerme en el pasillo para no renunciar a ningún cuarto.",
+    voz: "«¿Y tú? ¿Qué nombre te queda en la palma cuando abres la mano?»",
     opciones: [
-      { texto: "Abrir una puerta y aceptar lo que se cierra", consecuencia: "Al cruzar, escuchas cómo otra puerta se cierra a lo lejos. Duele menos de lo que imaginabas y más de lo que esperabas. Pero el cuarto que elegiste tiene luz." },
-      { texto: "Quedarte en el pasillo un tiempo más", consecuencia: "El pasillo es cómodo y estrecho. Al anochecer entiendes que no elegir también te está eligiendo a ti, día tras día." },
-      { texto: "Preguntarle qué vida querría si nadie mirara", consecuencia: "La mujer tarda en responder. Cuando lo hace, su voz suena más joven. Tú te descubres pensando en tu propia respuesta, no en la suya." },
+      { texto: "Abrir una puerta y aceptar lo que se cierra", consecuencia: "Cruzas la puerta de la tierra mojada con la mano abierta. Detrás queda el olor a cuarto cerrado y una puerta que se cierra a lo lejos. Del otro lado, el aire te entra distinto en el pecho." },
+      { texto: "Quedarte en el pasillo un tiempo más", consecuencia: "Te quedas en el pasillo. Las puertas respiran a ambos lados: tierra mojada, cuarto cerrado. Al anochecer, tu mano sigue cerrada y la marca se hace más honda en la palma." },
+      { texto: "Preguntarle qué vida querría si nadie mirara", consecuencia: "La mujer tarda en responder. Mira la silla vacía junto a la mesa. «La vida que no pide permiso», dice. Su voz suena más joven. Tu mano, cerrada hasta entonces, empieza a abrirse." },
     ],
   },
   permanencia: {
@@ -2170,7 +2170,7 @@ const ESCENAS = {
     voz: "«Si nadie te estuviera mirando ahora mismo, ¿qué cara pondrías?»",
     opciones: [
       { texto: "Mirarte en el fragmento que nadie elige", consecuencia: "Ahí estás: sin pose, con el cansancio y la risa mezclados. No es tu mejor imagen. Es la primera que reconoces como tuya." },
-      { texto: "Apartar la vista y caminar sin comprobarte", consecuencia: "Los primeros pasos son torpes, como si el suelo necesitara tu imagen para sostenerte. Después, el cuerpo recuerda que sabe caminar solo." },
+      { texto: "Apartar la vista y caminar sin comprobarte", consecuencia: "Los primeros pasos son torpes. El suelo todavía busca tu imagen para sostenerte. Después, el cuerpo recuerda que sabe caminar solo." },
       { texto: "Pedirle a Zian que te diga quién eres", consecuencia: "Zian te mira sin apartar los ojos. «Puedo reconocerte», dice. «Nombrarte por ti, no.» Su mirada te devuelve entero, pero si esperas que él sostenga tu imagen, el espejo se queda con los dos." },
     ],
   },
@@ -2191,7 +2191,7 @@ const ESCENAS = {
     opciones: [
       { texto: "Dejar tu piedra en la fuente", consecuencia: "Tu razón es pequeña y verdadera. Al alejarte ves que la fuente está llena de piedras así: nadie trajo una respuesta enorme, y sin embargo el agua sigue corriendo." },
       { texto: "Regar la planta con ella, sin preguntar para qué", consecuencia: "El gesto no resuelve nada y lo cambia todo un poco. Entiendes que el sentido a veces no se encuentra: se practica." },
-      { texto: "Admitir que hoy no tienes ninguna razón", consecuencia: "La anciana asiente como si eso también contara. Te sirve agua y te sienta a la sombra. Hay días en que quedarse ya es la piedra." },
+      { texto: "Admitir que hoy no tienes ninguna razón", consecuencia: "La anciana asiente. Eso también cuenta. Te sirve agua y te sienta a la sombra. Hay días en que quedarse ya es la piedra." },
     ],
   },
   identidad: {
@@ -2209,7 +2209,7 @@ const ESCENAS = {
     encuentro: "Una alfarera rompe cada semana una pieza que le salió perfecta. «Si me quedo con la perfecta», explica, «dejo de ser alfarera y me vuelvo guardiana de una vasija.»",
     voz: "«¿Qué parte de ti está pidiendo andamios, aunque el resto quiera quedarse como está?»",
     opciones: [
-      { texto: "Poner un andamio en tu propia casa", consecuencia: "La obra hace ruido y levanta polvo, y los vecinos saludan como si fuera lo más normal. Quizá lo es: estar en construcción no es estar roto." },
+      { texto: "Poner un andamio en tu propia casa", consecuencia: "La obra hace ruido y levanta polvo, y los vecinos saludan sin detenerse. La obra forma parte de la calle. Quizá lo es: estar en construcción no es estar roto." },
       { texto: "Guardar tu vasija perfecta un tiempo más", consecuencia: "La vasija sigue hermosa en su repisa. Pero cada vez que pasas frente a ella, sientes que te mira como quien espera que vuelvas a tocar el barro." },
       { texto: "Sentarte al torno y empezar algo torpe", consecuencia: "La pieza sale torcida y viva. La alfarera sonríe: «Esa sí eres tú en este momento. La perfecta era de antes.»" },
     ],
@@ -2231,21 +2231,21 @@ const VIAJE = {
   },
   eleccion: {
     identificaciones: [
-      { texto: "Me reconozco en quien duerme en el pasillo para no renunciar a nada", eco: "El pasillo te resulta familiar: estrecho, cómodo, sin luz propia. La mujer de los siete cuartos te deja pasar sin decir nada." },
-      { texto: "Me reconozco en quien decide por los demás antes que por sí", eco: "Piensas en cuántas veces tu deseo esperó turno. Aquí, por una vez, nadie te pide nada." },
-      { texto: "Me reconozco en quien ya sabe qué quiere y aun así espera permiso", eco: "La puerta que miras no tiene cerradura. Lo que tiene es tu mano, detenida a un centímetro." },
+      { texto: "Me reconozco en quien duerme en el pasillo para no renunciar a nada", eco: "El pasillo te resulta familiar: estrecho, cómodo, sin luz propia. Desde ahí se huelen las dos puertas. Ninguna deja de respirar." },
+      { texto: "Me reconozco en quien decide por los demás antes que por sí", eco: "Tu deseo espera turno otra vez. En la plaza, el nombre que otros te dieron cae al suelo. Nadie lo recoge por ti." },
+      { texto: "Me reconozco en quien ya sabe qué quiere y aun así espera permiso", eco: "La puerta que miras no tiene cerradura. Tu mano se detiene a un centímetro, cerrada sobre una marca redonda." },
     ],
-    tipo: "Sentencia", titulo: "Elegir una puerta y cerrar otra",
-    encargo: "Hoy, {nombre}, elige una puerta pequeña y real —una llamada, un sí, un no, una hora para ti— y renuncia en voz alta a la que queda cerrada. Tu don, {don}, no puede seguir decidiendo por ti.",
-    sentencia: "«No elegir también es una elección, y cobra cada día.»",
-    sello: "La puerta elegida tiene luz. La cerrada duele un poco, pero ya no te sigue por el pasillo.",
-    objeto: "La llave de la puerta elegida",
+    tipo: "Sentencia", titulo: "Abrir la mano y cruzar una puerta",
+    encargo: "Hoy, {nombre}, elige una puerta pequeña y real —una llamada, un sí, un no, una hora para ti—. Di en voz alta la que queda cerrada. Después abre la mano: mira tu palma antes de cruzar.",
+    sentencia: "«La moneda cerrada también marca la palma.»",
+    sello: "Junto a la mesa queda una silla vacía. Nadie corrige. Nadie aplaude. Cruzas con la mano abierta y el aire te entra distinto en el pecho.",
+    objeto: "La marca redonda en la palma",
   },
   permanencia: {
     identificaciones: [
       { texto: "Me reconozco en quien sigue poniendo un plato de más", eco: "El hombre de los dos platos te mira sin sorpresa. Hay mesas que se entienden entre sí." },
       { texto: "Me reconozco en quien guarda todo por miedo a perder también el recuerdo", eco: "Tus cajones internos están llenos de cosas sagradas. Quizá alguna solo necesita un lugar, no un altar." },
-      { texto: "Me reconozco en quien repite lo que ya terminó, como si pudiera salir distinto", eco: "La escena vuelve, pero esta vez la miras desde la puerta y no desde adentro. Algo se mueve." },
+      { texto: "Me reconozco en quien repite lo que ya terminó, esperando un final distinto", eco: "La escena vuelve, pero esta vez la miras desde la puerta y no desde adentro. Algo se mueve." },
     ],
     tipo: "Misión", titulo: "Darle un lugar a lo que permanece",
     encargo: "Toma algo que sigas cargando —un objeto, una foto, un mensaje sin borrar— y dale un lugar elegido: un cajón, una caja, una carpeta con nombre. No lo tires, {nombre}: guárdalo como quien guarda historia, no como quien se queda detenido. Tu herida, {herida}, merece un lugar, no toda la casa.",
@@ -2347,9 +2347,9 @@ const RUTAS = {
     { destino: "encuentro", tipo: "atrapado", aviso: "Junto a la puerta no se entra ni se sale. Quedas atrapado en el umbral hasta cumplir la misión del Encuentro." },
   ],
   eleccion: [
-    { destino: "permanencia", tipo: "avanza", aviso: "La puerta que abriste da a un cuarto con luz… y con todo lo que guardas: sigue a la Permanencia." },
-    { destino: "eleccion", tipo: "atrapado", aviso: "El pasillo se estrecha un poco cada día. Quedas atrapado entre tus vidas imaginarias hasta cumplir la sentencia de la Elección." },
-    { destino: "identidad", tipo: "desvio", aviso: "Preguntar qué vida querría si nadie mirara te desvía a la pregunta por tu nombre: la Identidad te espera." },
+    { destino: "permanencia", tipo: "avanza", aviso: "Cruzaste con la mano abierta. El olor a tierra mojada te sigue hasta la Permanencia." },
+    { destino: "eleccion", tipo: "atrapado", aviso: "Tu mano sigue cerrada en el pasillo. Las puertas respiran y ninguna se abre hasta cumplir la sentencia de la Elección." },
+    { destino: "identidad", tipo: "desvio", aviso: "Su respuesta deja un nombre en el suelo y otro en tu palma. La Identidad te espera." },
   ],
   permanencia: [
     { destino: "espejo", tipo: "avanza", aviso: "Comer en el plato de más te deja frente a tu propia cara: el camino sigue al Espejo." },
@@ -2413,18 +2413,18 @@ const TRANSICIONES = {
       llamada: "Todavía no aparece otra aldea, y esa es la transición: primero la misión del Encuentro, decir tu nombre en voz alta. De esa voz nacerá la siguiente llamada." },
   ],
   eleccion: [
-    { cambio: "Abriste una puerta y aceptaste lo que se cierra. El cuarto que elegiste tiene luz, y la luz también alumbra lo que guardas.",
-      perdida: "La puerta que no cruzaste se cerró a lo lejos y sigue llamando bajito. Elegir implicó perder; esa pérdida viaja contigo, no se esconde.",
-      huella: "Viaja contigo la llave de la puerta elegida y el sonido de la otra, cerrándose.",
-      llamada: "Por eso sigue la Permanencia: lo que elegiste te lleva a mirar qué permanece en ti después de lo vivido, qué plato sigue puesto y qué cajón necesita nombre." },
-    { cambio: "Te quedaste en el pasillo un tiempo más. El pasillo es cómodo y estrecho, y cada día se estrecha un poco.",
-      perdida: "Se perdió, por hoy, la luz de cualquier cuarto. Quedaron llamando todas tus vidas imaginarias a la vez, y ninguna se vive desde el pasillo.",
-      huella: "La huella que queda es la marca de tus pasos yendo y viniendo entre puertas sin abrir ninguna.",
-      llamada: "Todavía no aparece otra aldea: no elegir también te está eligiendo. La sentencia de la Elección —una puerta pequeña y real, y renunciar en voz alta a la otra— es la que rompe el pasillo." },
-    { cambio: "Preguntaste qué vida querría si nadie mirara, y su voz sonó más joven. Tu propia respuesta empezó a sonar detrás de la suya.",
-      perdida: "Quedó llamando la puerta que miras sin abrir, pero ya no por falta de deseo: por el nombre con el que te miras al desear.",
-      huella: "Viaja contigo su respuesta y la tuya, todavía sin decir, moviéndose por dentro.",
-      llamada: "Tu decisión te desvía a la Identidad porque la pregunta cambió: ya no es solo qué puerta, es quién eres cuando dejas de ser lo que los demás esperan." },
+    { cambio: "Abriste una puerta con la mano abierta. La otra se cerró a lo lejos. En tu palma quedó una marca redonda.",
+      perdida: "Quedó llamando la puerta del cuarto cerrado. Su olor viaja contigo; no se esconde.",
+      huella: "Viaja contigo la marca en la palma y el aire distinto en el pecho.",
+      llamada: "Por eso sigue la Permanencia: del otro lado hay una mesa, dos platos y todo lo que guardas esperando un lugar." },
+    { cambio: "Te quedaste en el pasillo. Las puertas respiran a ambos lados y tu mano sigue cerrada.",
+      perdida: "Se perdió, por hoy, el aire del otro lado. Quedaron llamando la tierra mojada y el cuarto cerrado, a la vez.",
+      huella: "La huella que queda es la marca honda en tu palma y tus pasos entre puertas sin abrir ninguna.",
+      llamada: "Todavía no aparece otra aldea. La sentencia de la Elección —una puerta pequeña y real, la otra nombrada en voz alta y la mano abierta— rompe el pasillo." },
+    { cambio: "Preguntaste qué vida querría sin miradas encima. Su voz sonó más joven. Tu mano empezó a abrirse.",
+      perdida: "Quedó llamando la puerta sin cruzar y el nombre que otros pusieron en tu boca.",
+      huella: "Viaja contigo una silla vacía junto a la mesa y una marca redonda en la palma.",
+      llamada: "Tu decisión te desvía a la Identidad: en el taller de nombres, el custodio guarda las placas. Tu nombre espera en tu propia boca." },
   ],
   permanencia: [
     { cambio: "Comiste en el plato de más, en silencio, y al recoger él guardó el segundo plato sin ceremonia.",
@@ -2477,7 +2477,7 @@ const TRANSICIONES = {
       perdida: "Quedó llamando la planta, que seguirá sin dar nada y por eso mismo seguirá recordándote que no todo lo que vale, sirve.",
       huella: "Viaja contigo la tierra en las manos y un sentido practicado, no encontrado.",
       llamada: "Tu decisión te desvía a la Transformación porque practicar otro modo de vivir pide andamios: empezar algo torpe y vivo, sin esperar a estar terminado." },
-    { cambio: "Admitiste que hoy no tienes ninguna razón, y la anciana asintió como si eso también contara. Te sentaste a la sombra.",
+    { cambio: "Admitiste que hoy no tienes ninguna razón, y la anciana asintió. Eso también contaba. Te sentaste a la sombra.",
       perdida: "Se perdió la obligación de tener una respuesta para merecer sitio. Quedó llamando la fuente, para otro día.",
       huella: "Viaja contigo el vaso de agua y el permiso de quedarte: hay días en que quedarse ya es la piedra.",
       llamada: "Tu decisión te hace regresar al Encuentro porque a veces la razón que falta se encuentra en la mesa común, escuchando y siendo escuchado." },
@@ -2518,10 +2518,10 @@ const SALIDAS_ATRAPADO = {
     huella: "Viaja contigo una silla con tu nombre y tu pregunta dicha fuera de tu cabeza.",
     llamada: "Por eso ahora sí aparece la Elección: con tu nombre dicho, la siguiente pregunta es qué puerta cruzas tú y a cuál renuncias." },
   eleccion: {
-    cambio: "Amaneció la consecuencia: elegiste una puerta pequeña y real y renunciaste en voz alta a la otra. El pasillo dejó de estrecharse.",
-    perdida: "La puerta cerrada sigue llamando bajito, como llama todo lo que se pierde al elegir. No te sigue por el pasillo; te espera en la memoria.",
-    huella: "Viaja contigo la llave de la puerta elegida y tu no, dicho sin bajar la mirada.",
-    llamada: "Por eso sigue la Permanencia: lo que elegiste y lo que perdiste te llevan a mirar qué permanece en ti y qué necesita un cajón con nombre." },
+    cambio: "Amaneció la consecuencia: elegiste una puerta pequeña y real, nombraste la cerrada y abriste la mano. El pasillo dejó de estrecharse.",
+    perdida: "La puerta cerrada sigue llamando bajito. No te sigue por el pasillo; te espera en la memoria.",
+    huella: "Viaja contigo la marca redonda en la palma y tu no, dicho sin bajar la mirada.",
+    llamada: "Por eso sigue la Permanencia: del otro lado hay una mesa, dos platos y un cajón esperando nombre." },
   espejo: {
     cambio: "Amaneció la consecuencia: te miraste sin corregirte, diez segundos, y nombraste en voz baja una cosa tuya. El espejo dejó de ser un examen.",
     perdida: "Quedó llamando la imagen perfecta en cada escaparate. Ya sabes reconocerla sin obedecerla.",
@@ -2579,17 +2579,17 @@ const ZIAN = {
     cumplida: { titulo: "Zian cruza la casa contigo", gesto: "Al decir tu nombre en voz alta, Zian se levanta y cruza contigo la Casa de la Escucha. En la puerta te mira de frente: «Ahora sí nos reconocemos», dice. Y sale a tu lado, visible, entero." },
   },
   eleccion: {
-    entra: "Zian camina el pasillo sin tocar ninguna puerta ajena. Conoce esta aldea: sabe que aquí se elige y se pierde, y que la puerta que no cruzas se queda con tu nombre un tiempo. Te lo advierte como amigo, sin decidir por ti: «Elige tú, {nombre}. Yo me quedo cerca.»",
-    mientras: "Zian sigue en la Elección, entre puertas. Abre paso a quien lo necesita y mira la suya sin prisa: sabe lo que hay detrás y está eligiendo cuándo cruzarla.",
-    reconoce: { titulo: "Zian aparece en el pasillo", gesto: "Cuando te reconoces entre tus vidas imaginarias, Zian llega con dos tazas y se sienta contigo en el pasillo. «El pasillo también cansa», dice. Conoce este cansancio; por eso no te apura." },
-    amigo: { titulo: "Reconociste a Zian en la Elección", gesto: "Le preguntaste a Zian qué puerta quiere cruzar él. No respondió enseguida: sus palabras son de las que se cumplen. Al final señaló una, solo una. «Esa», dijo. Y se le notó el alivio de ser escuchado eligiendo." },
+    entra: "Zian está en el centro de la plaza, con la moneda cerrada en el puño. El borde le marca la palma. El custodio lo mira en silencio. «Elige tú, {nombre}», te dice. «Yo me quedo cerca.»",
+    mientras: "Zian sigue en la Elección, entre las dos puertas. Una huele a tierra mojada; otra, a cuarto cerrado. Junto a la mesa queda una silla vacía. Él abre paso a quien llega y mira su palma marcada.",
+    reconoce: { titulo: "Zian abre la mano", gesto: "El nombre vuelve a pasar entre la gente: consejero sin lugar. Zian lo deja caer al suelo. Abre la mano. No mira la cara de la moneda; mira su palma marcada. «Zian», dice. Nadie corrige. Nadie aplaude. El custodio se aparta." },
+    amigo: { titulo: "Reconociste a Zian en la Elección", gesto: "«Zian», dices, sin pedirle consejo. Él abre la mano y deja la moneda a la vista. Junto a la mesa, una mujer aparta una silla vacía y la deja esperando. Nadie corrige. Nadie aplaude." },
     decisiones: [
-      { titulo: "Zian se adelanta a la Permanencia", gesto: "Al abrir tu puerta, Zian cruza contigo y sigue de largo hacia la Permanencia: conoce el camino y va a preparar el terreno, a ver qué plato sigue puesto. Se adelanta como amigo que sabe, no como quien huye.", hasta: "permanencia" },
-      { titulo: "Zian elige quedarse contigo", gesto: "Zian se sienta en el pasillo, a tu lado, y elige en voz alta: «Me quedo». Es su elección, dicha y cumplida. Quedan atrapados entre vidas imaginarias, pero ya no estás solo en el pasillo: un amigo eligió quedarse.", hasta: "eleccion" },
-      { titulo: "Zian se queda frente a su puerta", gesto: "Tu pregunta le devuelve la suya y Zian se queda en la Elección, frente a la puerta que él quiere cruzar, mientras tu camino se desvía a la Identidad. Sabe llegar hasta ti cuando te reconozcas ahí; mientras tanto, elige lo suyo.", hasta: "eleccion" },
+      { titulo: "Zian se adelanta a la Permanencia", gesto: "Zian cruza contigo con la moneda abierta, sin esconderla, y sigue hacia la Permanencia. Del otro lado respira hondo: el aire le entra distinto en el pecho. Te espera junto a la mesa de los dos platos.", hasta: "permanencia" },
+      { titulo: "Zian elige quedarse contigo", gesto: "Zian se sienta en el pasillo, a tu lado. Deja la moneda sobre la mesa, a la vista, y dice: «Me quedo». Las puertas respiran. La silla vacía sigue junto a ustedes.", hasta: "eleccion" },
+      { titulo: "Zian se queda entre las puertas", gesto: "Zian permanece en el centro, con la palma marcada a la vista, mientras tu camino se desvía a la Identidad. El nombre caído sigue en el suelo. Él no lo recoge.", hasta: "eleccion" },
     ],
-    encargo: "Mientras eliges tu puerta pequeña y real, Zian practica la suya en voz alta, para que alguien la escuche: hoy dirá su sí y su no sin bajar la mirada.",
-    cumplida: { titulo: "Zian cruza su puerta", gesto: "Al renunciar en voz alta, se escucha otra puerta abrirse a lo lejos: Zian cruzó la suya. Llega a la salida con las manos vacías y la mirada entera. «Elegí», dice. Y espera que lo reconozcas en eso." },
+    encargo: "Mientras eliges tu puerta pequeña y real, Zian deja la suya nombrada en voz alta y cruza con la moneda abierta, sin esconderla.",
+    cumplida: { titulo: "Zian cruza con la moneda abierta", gesto: "Al nombrar tu puerta cerrada, Zian abre la mano frente a ti. Mira su palma marcada. «Zian», dice. Cruza sin esconder la moneda. Del otro lado, el aire le entra distinto en el pecho." },
   },
   permanencia: {
     entra: "Zian entra como quien conoce la casa, porque la conoce. Saluda al hombre de los dos platos por su nombre y se sienta sin ceremonia. Su silencio aquí es memoria, no ausencia: sabe todo lo que esta mesa guarda, y te lo deja ver poco a poco, como amigo.",
@@ -2675,7 +2675,7 @@ const TONOS = {
   encuentro: { acento: "#f2c14e", fondo: "linear-gradient(160deg,#f2c14e,#0a6e45 72%)",
     espera: "Ahí te están esperando: la mesa larga está puesta y hay una silla libre con tu sitio." },
   eleccion: { acento: "#8fc3d9", fondo: "linear-gradient(160deg,#8fc3d9,#0a6e45 72%)",
-    espera: "Ahí te están esperando: una puerta azul está abierta y hay una mesa puesta para dos." },
+    espera: "Ahí te están esperando: junto a la mesa queda una silla vacía y dos puertas respiran." },
   permanencia: { acento: "#cbb98f", fondo: "linear-gradient(160deg,#e3d9ae,#0a6e45 72%)",
     espera: "Ahí te están esperando: hay dos platos puestos en la mesa, y uno es para ti." },
   espejo: { acento: "#a8d3e6", fondo: "linear-gradient(160deg,#a8d3e6,#0a6e45 72%)",
@@ -2703,14 +2703,14 @@ const RINCONES = {
       escena: "Zian está de pie junto a la ventana, entero, con la luz de su muñeca apagada porque ahora no la usa. Te hace sitio a su lado. Miran entrar a una familia con una pregunta sin forma. «Así llegaste tú», dice. Y se queda callado, contento." },
   ],
   eleccion: [
-    { nombre: "La puerta azul abierta", brinda: "Desayuno puesto y alguien que te esperaba.",
-      escena: "La mujer de los siete cuartos te recibe en su puerta azul como si supiera la hora. Hay café, pan y una silla libre. No te pregunta qué vas a elegir. Te pregunta si dormiste bien. La aldea, antes de pedirte nada, te alimenta." },
+    { nombre: "La mesa y la silla vacía", brinda: "Pan, café y un sitio sin nombre puesto.",
+      escena: "La mujer de los siete cuartos te recibe en su puerta azul. Hay café, pan y una silla vacía junto a la mesa. No te pregunta qué vas a elegir. Te pregunta si dormiste bien. Comes. La silla sigue vacía, esperando sin apuro." },
+    { nombre: "El centro de las dos puertas", brinda: "Tierra mojada de un lado; cuarto cerrado del otro.",
+      escena: "Te paras en el centro. Las puertas respiran. Una huele a tierra mojada; otra, a cuarto cerrado. El custodio permanece en silencio, sin señalar ninguna. Tu mano se cierra. Tu mano se abre." },
     { nombre: "El pasillo de los siete cuartos", brinda: "Ver tus vidas imaginarias sin tener que vivirlas todas hoy.",
-      escena: "Caminas el pasillo despacio. Cada cuarto tiene luz propia: en uno hay un taller, en otro una cuna, en otro una maleta hecha. Ninguno te grita. Entender que existen ya cambia el pasillo: deja de ser escondite y se vuelve casa." },
-    { nombre: "La cuerda de las cartas", brinda: "Palabras guardadas que no pesan si se tienden al sol.",
-      escena: "Entre dos plantas cuelgan cartas sin enviar, secándose como ropa limpia. La tuya —esa que nunca mandaste— podría colgar aquí un rato. Nadie la lee. El viento la mueve y parece que por fin respira." },
+      escena: "Caminas el pasillo despacio. Cada cuarto tiene luz propia: en uno hay un taller, en otro una cuna, en otro una maleta hecha. Ninguno te grita. Desde el pasillo se huelen las dos puertas de la plaza." },
     { nombre: "La terraza de las dos plazas", brinda: "Vista entera de la aldea y de tus caminos.",
-      escena: "Desde la terraza se ven las dos plazas y los senderos que se bifurcan entre huertos. Zian sube con dos vasos de agua y se sienta sin decir cuál camino. Abajo, la gente vive: riega, saluda, entra y sale de sus puertas de colores. Elegir, visto desde aquí, también es una forma de habitar." },
+      escena: "Desde la terraza se ven las dos plazas y los senderos que se bifurcan entre huertos. Subes con un vaso de agua y te sientas sin decir cuál camino. Abajo, junto a la mesa, la silla vacía sigue en su sitio. La gente entra y sale de sus puertas de colores." },
   ],
   permanencia: [
     { nombre: "La mesa de los dos platos", brinda: "Comida caliente y compañía sin ceremonia.",
@@ -2736,7 +2736,7 @@ const RINCONES = {
     { nombre: "El jardín de la casa ordenada", brinda: "Belleza cuidada y una taza servida para ti.",
       escena: "El jardín es impecable y, sin embargo, vivo: abejas, tomates, una hamaca que nadie usa. Te sientas con tu taza. La casa deseable también es esto: un lugar donde quedarse no exige abrirlo todo hoy." },
     { nombre: "Junto a la puerta cerrada", brinda: "Compañía sin forzar y una línea de luz.",
-      escena: "Te sientas en el suelo, junto a la puerta, del lado de afuera. Del otro lado se escucha una respiración tranquila. No golpeas. La línea de sol bajo la puerta se mueve despacio, como si el tiempo también estuviera esperando contigo." },
+      escena: "Te sientas en el suelo, junto a la puerta, del lado de afuera. Del otro lado se escucha una respiración tranquila. No golpeas. La línea de sol bajo la puerta se mueve despacio. El tiempo espera contigo." },
     { nombre: "La cocina impecable", brinda: "Té caliente y manos ocupadas en algo simple.",
       escena: "El dueño de la casa te deja picar hierbas mientras él ordena frascos por tamaño. Cocinar juntos dice más que su lógica perfecta. Al probar la sopa, admite en voz baja que hay días en que la casa ordenada se siente vacía." },
     { nombre: "La terraza de las plantas pacientes", brinda: "Plantas que esperan luz sin reprochar.",
@@ -2770,7 +2770,7 @@ const RINCONES = {
     { nombre: "El andamio con vista", brinda: "Altura, viento y la aldea entera a la vista.",
       escena: "Subes al andamio de una casa en obra y la aldea se abre: techos verdes a medias, huertos, el canal brillando lejos. Abajo alguien cocina y sube el olor. La casa deseable también es la que todavía se está haciendo." },
     { nombre: "La cocina entre andamios", brinda: "Comida caliente en plena obra.",
-      escena: "En una casa en construcción la cocina ya funciona: sopa, pan y una mesa puesta entre vigas. Te sientan como si la casa estuviera terminada. Nadie se disculpa por el polvo. Vivir no espera a que la obra acabe." },
+      escena: "En una casa en construcción la cocina ya funciona: sopa, pan y una mesa puesta entre vigas. Te sientan a la mesa puesta. Nadie se disculpa por el polvo. Vivir no espera a que la obra acabe." },
   ],
 };
 function rinconesDe(slug){ return RINCONES[slug] || []; }
@@ -3863,7 +3863,9 @@ function aldeaHTML(d){
   var prog = progressOf(aldea.slug);
   var escena = ESCENAS[aldea.slug]; var viaje = VIAJE[aldea.slug];
   var identifiedIndex = viaje ? viaje.identificaciones.findIndex(function(o){
-    return prog && o.texto === prog.identification; }) : -1;
+    return prog && (o.texto === prog.identification ||
+      (prog.identification && prog.identification.startsWith("Me reconozco en quien repite lo que ya terminó") &&
+        o.texto.startsWith("Me reconozco en quien repite lo que ya terminó"))); }) : -1;
   var entries = m.entries.filter(function(e){ return e.aldea === aldea.slug; });
   var chosenIndex = escena ? escena.opciones.findIndex(function(o){
     return (prog && o.texto === prog.decision) ||
@@ -4316,7 +4318,8 @@ function las52HTML(d){
       return '<li class="card"><p class="kicker2">' + esc(a.nombre) + " · " +
         esc(p.mission_status === "cumplida" ? (viaje ? viaje.tipo : "Misión") + " cumplida"
           : p.mission_status === "en_curso" ? (viaje ? viaje.tipo : "Misión") + " en curso" : "En camino") + "</p>" +
-        (p.identification ? '<p class="mt2"><span class="dim">Te reconociste:</span> ' + esc(p.identification) + "</p>" : "") +
+        (p.identification ? '<p class="mt2"><span class="dim">Te reconociste:</span> ' + esc(p.identification.startsWith("Me reconozco en quien repite lo que ya terminó")
+            ? VIAJE.permanencia.identificaciones[2].texto : p.identification) + "</p>" : "") +
         (p.decision ? '<p class="mt1"><span class="dim">Decidiste:</span> ' + esc(p.decision) + "</p>" : "") +
         (ruta ? '<p class="small accent mt1">' + esc(RUTA_LABEL[ruta.tipo]) +
           esc(ruta.tipo !== "atrapado" ? ": " + nombreDe(ruta.destino)
