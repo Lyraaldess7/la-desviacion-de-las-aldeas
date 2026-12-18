@@ -4245,17 +4245,14 @@ function nacimientoHTML(){
     '<p class="lead mt5">Tu luz se enciende. Las aldeas ya saben cómo llamarte.</p>' +
     (c.descripcion ? '<p class="dim mt2">' + esc(c.descripcion) + "</p>" : "") +
     '<blockquote class="voz mt5" style="text-align:left">«' + esc(c.frase) + "»</blockquote>" +
-    (ui.volverA && ui.volverA.selected
-      ? '<button type="button" class="btn-gold inicio-btn" data-act="volveralugar" aria-label="Volver a ' +
-        esc(nombreDe(ui.volverA.selected)) + '">Volver a ' + esc(nombreDe(ui.volverA.selected)) + " →</button>" +
-        '<p class="small dim center mt2">Regresas al lugar donde estabas, ya con tu avatar renovado.</p>'
-      : '<button type="button" class="btn-gold inicio-btn" data-act="explorar" aria-label="Explorar la desviación: ver el mapa y las paradas">Explorar la desviación →</button>' +
-        '<p class="small dim center mt2">Primero el mapa: dónde está Zian, qué aldeas ya se abren y cuál es tu siguiente parada.</p>') +
+    '<button type="button" class="btn-gold inicio-btn" data-act="entrarhistoria" data-arg="encuentro" aria-label="Entrar a la historia como ' +
+    esc(c.name) + ': La Aldea del Encuentro">Entrar a la historia →</button>' +
     '<details class="despliegue" style="text-align:left"><summary>Otras formas de seguir</summary>' +
     '<div class="despliegue-cuerpo acciones-secundarias">' +
     (ui.volverA && ui.volverA.selected
-      ? '<button type="button" class="btn-outline" data-act="explorar" aria-label="Explorar la desviación: ver el mapa y las paradas">Explorar la desviación</button>' : "") +
-    '<button type="button" class="btn-outline" data-act="entrarencuentro" aria-label="Entrar directo a la Aldea del Encuentro, el umbral">Entrar directo al Encuentro</button>' +
+      ? '<button type="button" class="btn-outline" data-act="volveralugar" aria-label="Volver a ' +
+        esc(nombreDe(ui.volverA.selected)) + '">Volver a ' + esc(nombreDe(ui.volverA.selected)) + "</button>" : "") +
+    '<button type="button" class="btn-outline" data-act="explorar" aria-label="Explorar la desviación: ver el mapa y las paradas">Explorar la desviación</button>' +
     '<button type="button" class="btn-outline" data-act="reimaginaravatar" aria-label="Volver a imaginar mi avatar sin perder a mi personaje">Volver a imaginar mi avatar</button>' +
     '<button type="button" class="btn-ghost" data-act="editar" aria-label="Editar mi personaje">Editar mi personaje</button>' +
     "</div></details>" +
@@ -5769,11 +5766,9 @@ function viajeroHTML(d){
         " Zian está en " + lugarDe(d.posicionZian) + "."
       : "Cumpliste los encargos de las aldeas habitables. Lo que sigue es perderte entre las 52 desde la desviación.") + "</p>" +
       '<div class="mt4" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">' +
-      (d.siguiente && d.puedeEntrar(d.siguiente.slug)
-        ? '<button type="button" class="btn-gold btn-inline" data-act="enter" data-arg="' + d.siguiente.slug +
-          '" aria-label="Entrar a tu siguiente parada: ' + esc(d.siguiente.nombre) + '">Entrar a ' +
-          esc(d.siguiente.nombre) + " →</button>"
-        : '<button type="button" class="btn-gold btn-inline" data-act="tab" data-arg="desviacion" aria-label="Ir a la desviación para seguir el camino">Ir a la desviación →</button>') +
+      '<button type="button" class="btn-gold btn-inline" data-act="entrarhistoria" aria-label="Entrar a la historia: ' +
+      esc(d.siguiente && d.puedeEntrar(d.siguiente.slug) ? d.siguiente.nombre : "La Aldea del Encuentro") +
+      '">Entrar a la historia →</button>' +
       '<button type="button" class="btn-outline btn-inline" data-act="editar" aria-label="Editar mi personaje">Editar mi personaje</button>' +
       "</div>";
     html += '<section aria-label="Tu información" class="borrar-info">' +
@@ -5922,6 +5917,22 @@ function regresarAlLugar(){
   ui.transicion = null; ui.estado52Sel = null;
   return true;
 }
+function entrarAHistoria(destino){
+  var c = character(); if (!c) return false;
+  var d = derived();
+  var slug = destino || (d.siguiente && d.puedeEntrar(d.siguiente.slug)
+    ? d.siguiente.slug : "encuentro");
+  if (!TODAS.some(function(a){ return a.slug === slug; })) slug = "encuentro";
+  ui.nacimiento = false; ui.creando = false; ui.editing = false;
+  ui.tab = "desviacion"; ui.selected = slug; ui.selected52 = null; ui.transicion = null;
+  ui.volverA = null; ui.foco = null; ui.guiaZian = null; ui.custodioBuscado = null;
+  ui.rincon = null; ui.menuAbierto = false; ui.estado52Sel = null;
+  ui.posicionEnMapa = NODOS[slug];
+  ui.posicionEnAldea = { slug: slug, x:50, y:88 };
+  ui.confirmReset = false; ui.error = ""; ui.huellaError = ""; ui.missionError = "";
+  render(true);
+  return true;
+}
 function elegir(id){
   var c = characters.find(function(x){ return x.id === id; }); if (!c || !c.es_mio) return;
   ui.activeId = id; ui.creando = false; ui.editing = false; ui.confirmDelete = false; ui.transicion = null; ui.rincon = null;
@@ -6060,12 +6071,15 @@ var actions = {
   explorar: function(){
     ui.nacimiento = false; ui.selected = null; ui.selected52 = null; ui.volverA = null; ui.foco = null;
     ui.transicion = null; ui.tab = "desviacion"; render(true); },
-  entrarencuentro: function(){
-    ui.nacimiento = false; ui.selected = "encuentro"; ui.selected52 = null; ui.volverA = null; ui.foco = null;
-    ui.transicion = null; ui.posicionEnMapa = NODOS.encuentro;
-    ui.posicionEnAldea = { slug: "encuentro", x:50, y:88 };
-    notice("Llegaste a la Aldea del Encuentro. Zian te espera junto a la ventana.");
-    render(true); },
+  entrarhistoria: function(arg){
+    var c = character(); if (!c) return;
+    var d = derived();
+    var slug = arg || (d.siguiente && d.puedeEntrar(d.siguiente.slug)
+      ? d.siguiente.slug : "encuentro");
+    notice(slug === "encuentro"
+      ? "Llegaste a la Aldea del Encuentro. Zian te espera junto a la ventana."
+      : "Llegaste a " + nombreDe(slug) + ", " + c.name + ".");
+    entrarAHistoria(slug); },
   irmapa: function(){ if (!tienePersonajePropio()) return; ui.selected = null; ui.selected52 = null; ui.transicion = null; ui.tab = "desviacion";
     render(); requestAnimationFrame(function(){
       var el = document.getElementById("mapa-zian");
@@ -6380,9 +6394,13 @@ var actions = {
       Object.assign(c, ui.form, {
         avatar_url: avatarDesdeDescripcion(ui.form),
         color: LUCES[ui.form.luz] || c.color });
-      ui.editing = false; ui.step = 0; ui.nacimiento = true;
-      ui.selected = null; ui.selected52 = null; ui.transicion = null;
-      notice(c.name + " vuelve a nacer con luz. Ya puede seguir explorando.");
+      ui.editing = false; ui.step = 0; ui.nacimiento = false;
+      var d = derived();
+      var slug = d.siguiente && d.puedeEntrar(d.siguiente.slug)
+        ? d.siguiente.slug : "encuentro";
+      notice(c.name + " vuelve a nacer con luz. Llegaste a " + nombreDe(slug) + ".");
+      entrarAHistoria(slug);
+      return;
     }
     render(true); },
   borrarpersonaje: function(){
