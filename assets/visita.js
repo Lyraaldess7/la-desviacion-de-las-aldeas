@@ -160,10 +160,7 @@
 
   var ARTE = {
     desviacion: "assets/arte/desviacion.svg", encuentro: "assets/arte/encuentro.svg",
-    eleccion: "assets/arte/eleccion.svg", permanencia: "assets/arte/permanencia.svg",
-    espejo: "assets/arte/espejo.svg", habitacion: "assets/arte/habitacion.svg",
-    sentido: "assets/arte/sentido.svg", identidad: "assets/arte/identidad.svg",
-    transformacion: "assets/arte/transformacion.svg", zian: "assets/arte/zian.svg",
+    eleccion: "assets/arte/eleccion.svg", zian: "assets/arte/zian.svg",
     lyra: "assets/arte/lyra.svg", custodio: "assets/arte/custodio.svg", mover: "assets/arte/mover.svg"
   };
   var COLORES = ["#f2c14e", "#8fd8e8", "#f0a878", "#a9e89a", "#b8c4f0", "#f0b8d8", "#7fe8d0", "#ffc46a"];
