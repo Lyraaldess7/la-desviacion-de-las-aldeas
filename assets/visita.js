@@ -598,3 +598,50 @@
       { status: 404, headers: { "content-type": "application/json" } });
   };
 })();
+
+(function () {
+  "use strict";
+  var activa = false;
+  function mostrar(tipo) {
+    if (activa) return;
+    activa = true;
+    var abre = tipo === "abre";
+    var capa = document.createElement("div");
+    capa.className = "transicion-cielo-solarpunk" + (abre ? "" : " cierra");
+    capa.setAttribute("role", "status");
+    capa.setAttribute("aria-label", abre ? "El eclipse abre el sendero hacia la Elección" : "El eclipse cierra este capítulo");
+    var img = document.createElement("img");
+    img.src = abre ? "assets/arte/eleccion.svg" : "assets/arte/desviacion.svg";
+    img.alt = "";
+    capa.appendChild(img);
+    ["velo", "sendero", "eclipse"].forEach(function (clase) {
+      var el = document.createElement("div");
+      el.className = clase;
+      capa.appendChild(el);
+    });
+    [[18, 62, 18], [28, 48, 12], [72, 55, 22], [82, 38, 14], [62, 70, 10], [38, 74, 16]].forEach(function (e) {
+      var esfera = document.createElement("span");
+      esfera.className = "esfera";
+      esfera.style.left = e[0] + "%";
+      esfera.style.top = e[1] + "%";
+      esfera.style.width = e[2] + "px";
+      esfera.style.height = e[2] + "px";
+      capa.appendChild(esfera);
+    });
+    var texto = document.createElement("p");
+    texto.textContent = abre ? "El eclipse abre el sendero" : "El eclipse cierra este capítulo";
+    var detalle = document.createElement("small");
+    detalle.textContent = abre ? "El cielo se mueve hacia la Elección" : "Las demás aldeas siguen en silueta";
+    texto.appendChild(detalle);
+    capa.appendChild(texto);
+    document.body.appendChild(capa);
+    window.setTimeout(function () { capa.remove(); activa = false; }, 2650);
+  }
+  document.addEventListener("click", function (evento) {
+    var boton = evento.target && evento.target.closest ? evento.target.closest("button") : null;
+    if (!boton) return;
+    var texto = (boton.textContent || "").replace(/\s+/g, " ").trim();
+    if (texto.indexOf("El custodio me lleva a La Aldea de la Elección") === 0) mostrar("abre");
+    else if (texto === "Regresar a la desviación") mostrar("cierra");
+  }, true);
+})();
