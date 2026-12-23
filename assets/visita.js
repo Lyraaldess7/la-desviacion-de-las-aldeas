@@ -62,7 +62,7 @@
   window.__DESVIACION_MEMORIA_VISITA__ = almacenamiento();
   var fetchReal = window.fetch.bind(window);
   var PUERTITA_RETRATO = "https://desviacion-puertita-retrato.la-desviacion-de-las-aldeas.workers.dev/";
-  var TURNSTILE_SITEKEY = "";
+  var TURNSTILE_SITEKEY = "0x4AAAAAAG-EBKd100npoGk5";
   function cargarTurnstile() {
     return new Promise(function (resolve) {
       if (window.turnstile) { resolve(window.turnstile); return; }
